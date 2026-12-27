@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8f3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>拾光自习室 · 个人期末复习</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#203e35;--sub:#65786f;--main:#207b59;--faint:#eef6ef;--rule:#e7ece6;--card:#fff;--shadow:0 3px 14px #254e3006;--radius:22px}
+body{margin:0;background:#f6f8f4;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;transition:color .17s,background .17s,box-shadow .17s,transform .17s}button:disabled{cursor:default;opacity:.44}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #79caa2;outline-offset:3px}button:active:not(:disabled){transform:translateY(1px)}button:hover:not(:disabled){color:var(--main)}svg{flex-shrink:0}
+.ic{width:1.26em;height:1.26em;display:inline-block;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.24em}
+.wrap{width:min(1160px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.top,.brand,nav,nav button,.account,.btn,.title,.row,.tag,.date,.task,.boxicon,.iconbtn,.inline,.meter,.check,.textbtn,.center,.week,.msg,.choices,.timerctrl,.actions,.exam,.examdate,.daybutton,.historyday,.ring,.fields{display:flex;align-items:center}
+.top{height:78px;justify-content:space-between;gap:12px}
+.brand{font-size:21px;font-weight:800;letter-spacing:.7px;gap:10px;white-space:nowrap;color:#174e3c}
+nav{height:100%;gap:38px}
+nav button{font-size:15px;gap:8px;position:relative;height:100%;font-weight:550;color:#66746e}
+nav button.active{color:var(--main);font-weight:700}
+nav button.active:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#27885f;border-radius:2px}
+.account{gap:11px;font-size:14px;font-weight:550}
+.line{background:var(--rule);width:1px;height:22px;margin:0 6px}
+.iconbtn,.check,.boxicon,.center,.btn,.daybutton,.historyday,.ring{justify-content:center}
+.iconbtn{flex:none;width:36px;height:36px;color:#62766c;border-radius:11px;font-size:17px}
+.iconbtn:hover:not(:disabled),.choices button.on,.choices button:hover{background:#eef6ee;color:var(--main)}
+main.wrap{padding-top:27px;padding-bottom:44px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#e2f2dc;border-radius:25px;min-height:238px;display:flex;align-items:center;margin-bottom:24px}
+.hero>svg{position:absolute;right:0;bottom:0;height:100%;width:auto;z-index:-1;pointer-events:none}
+.heroText{padding:28px 0 28px 3.5%;max-width:57%}
+.date{gap:8px;font-size:14px;font-weight:550;color:#436f59}
+.hero h1{font-size:clamp(26px,2.6vw,35px);letter-spacing:.7px;line-height:1.35;margin:10px 0 6px;font-weight:800;color:#153e30}
+.hero h1 em{position:relative;font-style:normal;white-space:nowrap;z-index:0}
+.hero h1 em:after{content:"";height:10px;position:absolute;left:-1px;right:-3px;bottom:1px;background:#ffdb71;transform:rotate(-2deg);border-radius:40%;z-index:-1}
+.hero p{font-size:15px;margin:0;color:#456552}
+.hero p b{color:#155e44;font-size:17px}
+.hero .actions{margin-top:21px;gap:16px}
+.btn{background:var(--main);color:white;font-size:14px;font-weight:650;gap:8px;border-radius:12px;min-height:42px;padding:10px 19px;white-space:nowrap}
+.btn.primary{border-radius:13px;font-size:15px;min-height:46px;padding:10px 23px;box-shadow:0 4px 8px #23805e17}
+.btn:hover:not(:disabled){background:#145f46;color:#fff;box-shadow:0 3px 10px #145f4624}
+.btn.soft{background:var(--faint);color:var(--main)}
+.btn.soft:hover{background:#dfefe0;color:#155b41}
+.btn .ic{width:17px;height:17px}
+.grid{display:grid;gap:22px 24px;grid-template-columns:minmax(0,1.9fr) minmax(333px,1fr);align-items:start}
+.stack{display:grid;gap:21px;min-width:0}
+.card{background:white;border:1px solid #e6ebe4;border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow);min-width:0}
+.row,.title,.exam,.week{justify-content:space-between;gap:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:26px;line-height:1.35}h2{font-size:19px;font-weight:720;line-height:1.5}h3{font-size:16px;font-weight:650}
+.title{margin-bottom:12px;min-height:32px}
+.title h2,.inline,.textbtn,.tag,.msg,.center,.choices,.timerctrl,.actions{gap:8px}
+.title h2{display:flex;align-items:center;gap:9px}
+.title h2 .ic,.green,.textbtn{color:var(--main)}
+.title h2 .ic{font-size:18px}
+.textbtn{font-size:14px;font-weight:600;gap:4px;white-space:nowrap}
+.textbtn:hover{text-decoration:underline}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;color:var(--main);background:var(--faint);white-space:nowrap;display:inline-flex;line-height:1.45}
+.count{font:600 13px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;background:#edf6ed;color:#398665;padding:2px 10px;border-radius:20px;margin-left:1px;letter-spacing:.15px}
+.muted,small{color:var(--sub);font-size:13px}small{display:block;line-height:1.6}
+.taskcard{padding-bottom:11px}
+.task{gap:15px;padding:19px 0;border-bottom:1px solid #edf0ec;min-height:91px}
+.task:last-child{border:0}
+.task.done .taskname{text-decoration:line-through;color:#8b9993}
+.task.done .detail,.task.done .boxicon{opacity:.72}
+.task .taskbody{text-align:left;flex:1;min-width:0;line-height:1.4}
+.taskname{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:16px;font-weight:650}
+.detail{font-size:13.5px;display:block;color:var(--sub);margin-top:5px;line-height:1.6;overflow-wrap:anywhere}
+.check{flex:none;width:22px;height:22px;border:1.8px solid #bdcbbf;border-radius:7px}
+.check:hover{border-color:var(--main);background:var(--faint)}
+.check.yes,.check.yes:hover{background:var(--main);color:white;border-color:var(--main)}
+.boxicon{flex:none;border-radius:14px;background:var(--bg);color:var(--fg);width:48px;height:48px;font-size:21px}
+.slot{font-size:13px;color:#60746a;gap:5px;white-space:nowrap;justify-content:end;font-variant-numeric:tabular-nums}
+.slot .ic{font-size:12px}
+.task .play{border-radius:50%;background:#eaf5ed;color:#217958;width:36px;height:36px;font-size:13px;margin-left:6px}
+.task .play:hover{color:white;background:var(--main)}
+.task .more{width:25px;color:#8e9c93;margin-left:-7px}
+.task .more .ic{width:20px}
+.tiny{font-size:11px;border-radius:6px;background:#fff1d9;color:#995219;padding:2px 6px}
+.meter{padding:6px 0 0;gap:24px;justify-content:flex-start}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{font-size:25px;font-weight:730;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.ring span{font-size:.7em}
+.stats{display:grid;gap:11px;flex:auto}
+.stats strong{font-size:18px;letter-spacing:.2px;line-height:1.3;font-variant-numeric:tabular-nums}
+.statline{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+.stats .statline+.statline{padding-top:9px;border-top:1px dashed var(--rule)}
+.streak{display:flex;align-items:center;gap:4px;font-size:13px;color:#b66825;white-space:nowrap}
+.examcard{padding-bottom:17px}
+.exam{display:flex;border-top:1px solid #edf1ec;padding:13px 0;text-align:left;width:100%}
+.exam:first-of-type{border:none}
+.exam:last-child{padding-bottom:5px}
+.examdate{width:45px;height:49px;border-radius:12px;flex:none;line-height:1.1;flex-direction:column;justify-content:center;font-size:11px;background:var(--bg);color:var(--fg);gap:3px;font-weight:600}
+.examdate strong{font-size:19px}
+.examcontent{flex:1;min-width:0}
+.examcontent b{font-size:14px;font-weight:650;display:block}
+.examcontent small{font-size:12px;white-space:nowrap;margin-top:2px}
+.leftdays{font-size:12px;white-space:nowrap;color:var(--sub)}
+.leftdays strong{font-size:17px;color:#42584c}
+.leftdays.soon,.leftdays.soon strong{color:#cc6e3e}
+.historyday{flex:1;flex-direction:column;font-size:13px;color:var(--sub);gap:8px}
+.historyday i{width:34px;height:34px;border-radius:50%;font-style:normal;display:grid;place-items:center;background:#f2f5f1;color:#5e7467}
+.historyday.now i{background:var(--main);color:white}
+.historyday.hit i{background:#dbf1de;color:var(--main)}
+.historyday.now{font-weight:700;color:var(--main)}
+.week{margin:20px 0 16px;gap:4px}
+.hint,.msg{font-size:13px;line-height:1.75;color:var(--sub)}
+.msg{background:#f1f7ee;padding:11px 14px;border-radius:12px;color:#3b7057;align-items:flex-start}
+.msg .ic{margin-top:3px}
+.msg.warn,#warning{background:#fff4de;color:#976021}
+.msg+.msg{margin-top:8px}
+#warning{text-align:center;padding:8px}
+.bottom{display:flex;justify-content:center;gap:7px;align-items:center;font-size:12px;color:#788b80;margin-top:25px;flex-wrap:wrap}
+.bottom button{text-decoration:underline;text-underline-offset:3px}
+.empty{display:grid;justify-items:center;gap:12px;text-align:center;padding:32px 0;color:var(--sub)}
+.empty .ic{font-size:26px;color:var(--main)}
+.subhead{margin:6px 0 22px;gap:12px;display:flex;justify-content:space-between;align-items:center}
+.subhead p{color:var(--sub);font-size:14px;margin-top:5px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:17px 0}
+.calcol{font-size:12px;text-align:center;color:var(--sub);padding:4px 0}
+.daybutton{flex-direction:column;border-radius:12px;position:relative;min-height:71px;background:#f6f8f4;gap:3px;font-weight:620;border:1px solid transparent}
+.daybutton small{font-size:11px}
+.daybutton.current{border-color:#279063}
+.daybutton.test{background:#fff2e0;color:#93542d}
+.daybutton.chosen,.daybutton.chosen small,.daybutton.chosen:hover{background:var(--main);color:white}
+.daybutton:hover{border-color:var(--main)}
+.daybutton strong{font-size:11px;color:inherit}
+.calhint{display:flex;align-items:center;gap:8px}
+.calhint i{height:9px;width:9px;background:#ffe7bf;border-radius:3px}
+.courses{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-bottom:24px}
+.course{padding:19px;text-align:left}
+.course.selected{border-color:var(--main);box-shadow:0 0 0 1px var(--main)}
+.course b{font-size:16px;display:block;margin:11px 0 3px}
+.course .boxicon{width:42px;height:42px;border-radius:13px;font-size:19px}
+.track{height:7px;border-radius:9px;background:#edf1ed;overflow:hidden;margin:12px 0 7px}
+.track i{display:block;height:100%;background:var(--fg);border-radius:inherit}
+.course .row{font-size:13px;font-weight:550;color:var(--sub)}
+.choices{gap:5px;flex-wrap:wrap}
+.choices button{font-size:13px;padding:6px 12px;border-radius:9px;color:var(--sub);white-space:nowrap}
+.compact .task{min-height:74px;padding:14px 0}
+.compact .taskname{font-size:15px}
+.sectionline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 9px;flex-wrap:wrap}
+dialog{border:0;background:#fff;max-width:min(92vw,474px);width:100%;max-height:90vh;border-radius:24px;padding:26px 28px;color:var(--ink);box-shadow:0 20px 80px #0f271b26}
+dialog::backdrop{background:#102a22  ;opacity:.38}
+dialog h2{font-size:20px}
+.dialoghead{margin-bottom:17px}
+dialog .actions{justify-content:flex-end;gap:9px;margin-top:22px;flex-wrap:wrap}
+label{display:grid;gap:6px;font-size:14px;font-weight:550;flex:1;min-width:0}
+form{display:grid;gap:16px}
+input,select,textarea{border:1px solid #d6e0d8;background:#fbfcfa;border-radius:11px;width:100%;min-width:0;padding:10px 12px;font-size:15px;font-weight:400}
+textarea{resize:vertical}
+.fields{gap:12px}
+div.actions .danger{margin-right:auto;color:#ba4e34;font-size:14px}
+dialog p{font-size:14px;color:#576c60;line-height:1.8}
+dialog h3{margin:15px 0 5px}
+.timerface{display:grid;justify-items:center;text-align:center;gap:8px}
+.timerface h3{margin:2px 0 0}
+.timerface .ring{width:194px;height:194px;flex-direction:column;margin:16px 0 11px}
+.timerface .ring b{font-size:40px;line-height:1.25}
+.timerctrl{justify-content:center;margin:20px 0 12px;gap:12px}
+.timerctrl .btn{min-width:119px}
+.timerfoot{width:100%;margin-top:12px;justify-content:center}
+#toast{pointer-events:none;position:fixed;bottom:34px;left:50%;transform:translate(-50%,15px);padding:11px 22px;border-radius:13px;background:#163e30;color:white;opacity:0;transition:.2s;z-index:100;max-width:95%;width:max-content;text-align:center;font-size:14px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px){.hero>svg{right:-48px}.grid{gap:18px;grid-template-columns:minmax(0,1.75fr) minmax(309px,1fr)}.task{gap:11px}.task .play{margin-left:0}.card{padding-left:19px;padding-right:19px}.heroText{max-width:54%}.meter{gap:16px}.hero{min-height:222px}.course{padding:14px}.courses{gap:10px}.hero p{font-size:14px}nav{gap:25px}}
+@media(max-width:960px){.hero>svg{height:auto;max-width:59%;right:-10px}.heroText{max-width:58%}.hero{min-height:206px}.hero p{max-width:345px}.user{display:none}.boxicon{width:40px;height:40px;font-size:18px}.detail{font-size:13px}.courses{grid-template-columns:repeat(3,1fr)}.task .slot{display:none}.mobilemin{display:block!important}.top{height:70px}.grid{grid-template-columns:minmax(0,1fr) 304px;gap:16px}.title h2{font-size:17px}.card{padding:19px 17px}.taskcard{padding-bottom:10px}.exam{gap:9px}.task{gap:10px}.daybutton{min-height:60px}.calendar{gap:4px}.hero h1{font-size:25px}.hero .actions{margin-top:15px}.date{font-size:13px}.taskname{font-size:15px}.task .more{width:23px}.account{gap:5px}}
+.mobilemin{display:none}
+@media(max-width:790px){.wrap{width:min(94%,690px)}.grid{grid-template-columns:minmax(0,1fr)}.heroText{padding:22px 0 22px 4%;max-width:60%}.hero p{max-width:275px;font-size:13px}.hero h1{font-size:22px}.hero>svg{right:-39px;max-width:64%}.hero{min-height:178px;margin-bottom:16px}.hero .actions{margin-top:12px}.hero .btn.primary{font-size:14px;min-height:40px;padding:9px 17px}.hero .date{font-size:12px}.brand{font-size:18px;gap:7px}.brand svg{width:32px}.account .line,.account>svg{display:none}nav{gap:20px}nav button{font-size:14px;gap:4px}main.wrap{padding-top:17px}.task .slot{display:flex}.mobilemin{display:none!important}.task{min-height:82px}.card{padding:19px 21px}.taskcard{padding-bottom:9px}.stack{gap:16px}.meter{gap:25px}.exam{gap:16px}.side.homeaside{display:contents}.grid.homegrid{display:flex;flex-direction:column;align-items:stretch}.homegrid .studycol{display:contents}.homegrid .history{order:4}.homegrid .progress{order:2}.homegrid .examcard{order:3}.daybutton{min-height:65px}.grid.calgrid{display:flex;flex-direction:column;align-items:stretch}.calgrid .side{display:contents}.calgrid .examcard{order:4}.calgrid .calcolwrap{display:contents}.calgrid .taskcard{order:3}}
+@media(max-width:600px){.wrap{width:calc(100% - 28px)}.top{height:auto;flex-wrap:wrap;gap:0;padding-top:7px}.account>svg{display:block;width:31px}.account{gap:8px}.user{display:inline;font-size:12px}.brand{font-size:17px}.brand svg{width:31px}.account .iconbtn{font-size:15px;width:30px}nav{order:4;height:47px;width:100%;justify-content:space-around;gap:0}nav button{font-size:14px;gap:6px}main.wrap{padding-top:14px}.hero{min-height:231px;align-items:flex-start;border-radius:18px}.hero>svg{right:-25px;max-width:90%}.heroText{max-width:none;padding:17px 16px 0;width:100%}.hero h1{font-size:22px;margin:5px 0}.hero p{max-width:none;font-size:12px}.hero .actions{margin-top:16px}.hero .btn.primary{font-size:13px;padding:7px 12px;min-height:37px;border-radius:10px;gap:5px}.hero h1 em:after{height:7px}.hero p b{font-size:14px}.grid,.stack{gap:14px}.hero{margin-bottom:14px}.card{border-radius:18px;padding:16px}.taskcard{padding-bottom:6px}.title{margin-bottom:6px}.title h2{font-size:17px;gap:6px}.title h2 .ic{font-size:16px}.textbtn{font-size:13px}.task .slot{display:none}.mobilemin{display:block!important}.detail{font-size:12px;margin-top:3px;line-height:1.45}.task .boxicon{width:34px;height:38px;font-size:16px;border-radius:11px}.task .play{width:30px;height:30px;font-size:11px}.task .more{margin-left:-5px;width:20px}.task .more .ic{width:16px}.taskname,.compact .taskname{font-size:14px}.task{gap:9px;align-items:center;padding:14px 0}.check{width:20px;height:20px;border-radius:6px}.count{font-size:12px}.historyday i{height:30px;width:30px}.historyday{font-size:12px}.msg{font-size:12px}.courses{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.course{padding:12px}.course b{font-size:14px;margin-top:6px}.course .boxicon{width:31px;height:31px;font-size:15px}.course .row,.course small,.course .muted{font-size:12px}.subhead{flex-wrap:wrap;margin-top:2px;margin-bottom:16px}.subhead h1{font-size:23px}.subhead p{font-size:13px}.calendar{gap:4px;margin-top:5px}.daybutton{min-height:54px;font-size:13px}.daybutton small,.daybutton strong{font-size:10px}.choices button{padding:5px 10px}.fields{flex-wrap:wrap}.fields label{flex:1 1 130px}dialog{padding:20px}.calgrid .title{flex-wrap:wrap}.slot .ic{display:none}.timerctrl .btn{min-width:100px}.hero>svg{max-width:min(91%,354px)}.heroText .btn{max-width:140px}}
+@media(max-width:375px){.user{display:none}.hero>svg{right:-20px;max-width:93%}.hero{min-height:217px}.hero h1{font-size:20px}.task .boxicon{display:none}.wrap{width:calc(100% - 20px)}.card{padding-left:13px;padding-right:13px}.hero p{font-size:11.5px}.fields{display:grid}.exam{gap:10px}.heroText{padding-left:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(max-width:960px){.hero>svg{mask-image:linear-gradient(transparent,#000 17%);-webkit-mask-image:linear-gradient(transparent,#000 17%)}}
+@media(max-width:600px){.mobilemin{font-size:12px;margin-top:3px}.heroText{position:relative}.hero .actions{max-width:130px}.hero .actions #live{font-size:12px}.hero>svg{right:-14px}.hero{min-height:243px}.hero .actions{margin-top:13px}.hero>svg{mask-image:linear-gradient(transparent,#000 12%);-webkit-mask-image:linear-gradient(transparent,#000 12%)}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1.5" fill="white"/><path d="m8 13 2.5 2.5L16 10"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.3"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 8 3-4"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V4c6-4 9 4 15 0v11c-6 4-9-4-15 0"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="m9.4 3.3.6-1h4l1 2.7 2 .9 2.5-.8 2 3.5-1.9 2 .1 2.5 1.8 2.2-2 3.4-2.6-.7-2 1.1-.9 2.6h-4L9 19l-2-1.1-2.6.7-2-3.4 1.9-2.1v-2.3l-1.9-2.2 2-3.5 2.7.8L9 5Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.8"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zm10-9 4 4M3 21l5-5"/></symbol>
+<symbol id="i-math" viewBox="0 0 24 24"><path d="M21 7V4H4l8 8-8 8h17v-3" stroke-width="2.2"/></symbol>
+<symbol id="i-chem" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14q2-1 4 0t4 0M11 17h.1"/></symbol>
+<symbol id="i-eng" viewBox="0 0 24 24"><path d="M2 18 7 5l5 13M4 14h6m5-3q6-3 6 2v5m0-4q-7-1-6 3 1 3 6-1"/></symbol>
+<symbol id="i-law" viewBox="0 0 24 24"><path d="M12 3v17M7 21h10M3 7q4 0 9-2 5 2 9 2M5 7l-3 7q3 4 6 0L5 7m14 0-3 7q3 4 6 0l-3-7M2 14h6m8 0h6"/></symbol>
+<symbol id="i-mil" viewBox="0 0 24 24"><path d="M3 5q5 0 9-3 4 3 9 3v6q0 7-9 11-9-4-9-11Z"/><path d="m8 11 3 3 5-6"/></symbol>
+<symbol id="i-bar" viewBox="0 0 24 24"><path d="M4 20V10h3v10zm7 0V4h3v16zm7 0V8h3v12z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 2v2m-2 16q2 3 4 0M5 10c0-9 14-9 14 0 0 5 3 5 2 7H3c-1-2 2-2 2-7Z"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><path d="M10 2C17 5 11 10 17 11l1-4C27 20 14 24 8 21Q1 18 6 8l2 4q4-4 2-10Z"/><path d="M11 21c-4-3 1-5 1-7 6 6 1 7 1 7"/></symbol>
+</defs></svg>
+<header><div class="wrap top">
+<button data-go="home" class="brand" aria-label="拾光自习室首页"><svg viewBox="0 0 44 44" width="41" height="41" aria-hidden="true"><path d="M2 12Q13 11 21 18V39Q13 33 2 33Z" fill="#52ac7f"/><path d="M23 18Q31 11 42 12V33Q30 33 23 39Z" fill="#1a7359"/><path d="M22 1Q23 9 31 10Q23 11 22 19Q21 11 13 10Q21 9 22 1" fill="#f2b744"/><path d="M7 19 16 22M7 24 16 27M28 22 37 19M28 27 37 24" stroke="#fcfff4" stroke-width="2" stroke-linecap="round"/></svg>拾光自习室</button>
+<nav id="nav"></nav>
+<div class="account">
+<button data-act="settings" class="iconbtn" title="计划设置与备份" aria-label="计划设置与备份"><svg class="ic"><use href="#i-gear"/></svg></button>
+<span class="line"></span>
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><clipPath id="av"><circle cx="20" cy="20" r="20"/></clipPath><g clip-path="url(#av)"><rect width="40" height="40" fill="#ffe7ac"/><g stroke="#294539" stroke-width="1.6" stroke-linejoin="round"><path d="M13 37Q15 30 11 23C4 4 39 4 35 24L38 23L34 29L32 36L36 43H12Z" fill="#fffef1"/><path d="M18 22Q16 18 2 24Q-1 29 6 29Q13 32 20 24" fill="#ffb843"/><path d="M1 27Q16 26 18 23" fill="none"/><path d="M11 19C12 3 31 4 33 19" fill="none" stroke-width="3"/><rect x="27" y="16" width="9" height="13" rx="4" fill="#f9c248"/><path d="M12 35L35 33L37 42H10Z" fill="#47896c"/></g><circle cx="21" cy="19" r="1.9" fill="#294539"/><ellipse cx="23" cy="25" rx="3" ry="1.8" fill="#f8a478"/></g></svg>
+<span class="user">个人复习计划</span>
+</div>
+</div></header>
+<div id="warning" hidden>本次进度无法保存在浏览器里。请到设置中导出备份。</div>
+<main class="wrap" id="app"></main>
+<template id="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<defs>
+ <linearGradient id="fade"><stop stop-color="#e2f2dc"/><stop offset="1" stop-color="#e2f2dc" stop-opacity="0"/></linearGradient>
+ <linearGradient id="sky"><stop stop-color="#e2f2dc"/><stop offset="1" stop-color="#bce7de"/></linearGradient>
+ <g id="pine"><path d="M0 0V-48" stroke="#518e75" stroke-width="4"/><path d="M0-98L-17-60H-10L-25-33H-15L-31-9H29L14-33H22L8-60H15Z" fill="currentColor"/></g>
+ <g id="spark"><path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12Z" fill="#ffce4a" stroke="#ffc551" stroke-width="2"/></g>
+ <g id="leaf"><path d="M0 0Q-32-12-29-48Q4-37 0 0Z" fill="#6db56d"/><path d="M-22-36L0 0" stroke="#286944" stroke-width="2"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H660V250H0Z"/>
+<circle cx="210" cy="85" r="54" fill="#fff8c4" opacity=".65"/><circle cx="210" cy="85" r="43" fill="#ffdb76"/>
+<path fill="#fffcf0" d="M65 104Q67 95 93 95Q97 82 117 85C127 57 175 55 185 90Q203 87 213 98Q239 98 240 104ZM489 74Q492 66 513 67Q516 51 535 55Q553 20 578 51Q604 45 608 67Q631 67 634 74Z"/>
+<path d="M55 114H109M175 115H195M564 82H599M606 82H612" stroke="#fffdf3" stroke-width="4"/>
+<path d="M0 187Q50 174 101 133Q136 103 198 140Q221 111 243 110Q266 89 311 121L348 157Q440 171 504 114Q535 93 558 94Q596 70 662 128V250H0" fill="#a9d7b4"/>
+<path d="M0 178C105 105 183 176 279 156S409 119 459 156Q520 161 593 125Q629 106 664 115V250H0Z" fill="#8bc5a4"/>
+<path d="M45 179H640V227H45" fill="#a1daca"/><path d="M81 180H276M189 195H259M151 201H211M230 209H295M459 181H616" stroke="#edfff1" stroke-width="4"/>
+<g color="#71b094"><use href="#pine" transform="translate(110 198) scale(.66)"/><use href="#pine" transform="translate(138 191) scale(.48)"/><use href="#pine" transform="translate(633 183) scale(.98)"/><use href="#pine" transform="translate(598 190) scale(.72)"/></g>
+<path d="M0 156Q49 142 141 207L321 239Q477 214 551 182T660 159V250H0Z" fill="#78b682"/>
+<path d="M0 212Q106 176 235 239L294 250H0M490 240Q576 167 660 179V250H490" fill="#b5d880"/>
+<path d="M556 250Q622 204 660 213V250" fill="#81bc75"/>
+<path d="M0 0H184V250H0Z" fill="url(#fade)"/>
+<path d="M82 54Q92 50 99 60Q102 48 112 46M123 33Q130 31 135 39Q137 31 144 29M499 37Q506 31 513 38Q514 29 523 27" stroke="#508c77" stroke-width="2.8"/>
+<use href="#spark" transform="translate(267 53) scale(.85)"/><use href="#spark" transform="translate(254 73) scale(.48)"/><use href="#spark" transform="translate(501 100) scale(.74)"/>
+<g stroke="#25483c" stroke-width="3.3">
+ <!-- 木桌 -->
+ <path d="M120 230H607V277H120Z" fill="#c68a4a"/>
+ <rect x="104" y="219" width="515" height="16" rx="8" fill="#f3bb70"/>
+ <path d="M125 224H412M430 224H467" stroke="#ffdf9c" stroke-width="3"/>
+ <path d="M143 244H204M437 243H565" stroke="#a66c41" stroke-width="2"/>
+ <!-- 窗边的绿植 -->
+ <g transform="translate(567 165)">
+  <path d="M0 3Q0-31 9-65M0 0Q8-26 32-33M1 0Q-7-24-32-35" stroke-width="3.4"/>
+  <use href="#leaf" transform="translate(-13 -18) rotate(-17)"/>
+  <use href="#leaf" transform="translate(3 -30) rotate(43) scale(1.06)"/>
+  <use href="#leaf" transform="translate(9 -14) rotate(95) scale(.92)"/>
+  <use href="#leaf" transform="translate(1 6) rotate(-2) scale(.8)"/>
+  <path d="M-27 5H27L20 47Q18 54 11 54H-13Q-20 54-21 46Z" fill="#ec9363"/>
+  <path d="M-18 12L-14 37" stroke="#ffd19c" stroke-width="4"/>
+  <rect x="-31" y="0" width="62" height="13" rx="4" fill="#ffb479"/>
+ </g>
+ <!-- 复习资料 -->
+ <g transform="translate(164 161)">
+  <path d="M6 37H111V58H6Q-6 58-6 47Q-6 37 6 37Z" fill="#639cb0"/>
+  <path d="M34 41H110V54H34Q26 54 26 47Q26 41 34 41Z" fill="#fffae7" stroke-width="2.4"/>
+  <path d="M12 18H115Q124 18 124 28Q124 38 115 38H12Z" fill="#f38158"/>
+  <path d="M12 22H89Q96 22 96 28Q96 34 89 34H12Z" fill="#fff7d6" stroke-width="2.4"/>
+  <path d="M7 -4H104V18H7Q-4 18-4 7Q-4-4 7-4Z" fill="#ffc552"/>
+  <path d="M25 0H104V14H25Q17 14 17 7Q17 0 25 0Z" fill="#fffbe6" stroke-width="2.4"/>
+  <path d="M30 6H80M43 48H85M21 28H65" stroke="#e7bd80" stroke-width="2.2"/>
+  <path d="M70 28H83V47L76 42L70 47Z" fill="#2f926d" stroke-width="2.4"/>
+ </g>
+ <!-- 正在做笔记的鹈鹕 -->
+ <g stroke="#213d38" stroke-width="4">
+  <path d="M310 155Q320 135 334 125L421 128Q457 145 471 211H290Z" fill="#54996c"/>
+  <path d="M322 169L352 182L401 168L432 213H340Z" fill="#8dc775" stroke="none"/>
+  <path d="M320 148L352 176L375 144L399 176L423 144" fill="#fffbe9" stroke-width="3"/>
+  <path d="M379 25Q446 22 460 76C475 69 482 72 469 87Q490 89 465 100C455 152 388 174 341 150C298 140 286 96 304 62Q320 29 356 27Q340 13 350 13Q361 10 376 21Q385 6 393 12Q399 15 379 25Z" fill="#fffdf2"/>
+  <path d="M454 103Q425 156 349 149Q405 175 448 130L458 109Z" fill="#d8ebdd" stroke="none"/>
+  <ellipse cx="401" cy="116" rx="17" ry="8" stroke="none" fill="#ffbc90"/>
+  <path d="M398 114L395 118M405 114L403 118" stroke="#ef8862" stroke-width="2"/>
+  <path d="M309 95Q315 85 324 92M362 94Q373 86 382 95" stroke-width="4"/>
+  <ellipse cx="319" cy="97" rx="4.5" ry="7" fill="#213d38" stroke="none"/>
+  <ellipse cx="371" cy="99" rx="5" ry="7" fill="#213d38" stroke="none"/>
+  <circle cx="320" cy="95" r="1.6" fill="white" stroke="none"/><circle cx="372" cy="97" r="1.8" fill="white" stroke="none"/>
+  <path d="M360 107Q351 138 313 142Q279 144 247 130L249 121Z" fill="#ff9c42"/>
+  <path d="M352 108Q344 91 328 97L254 115Q236 118 238 129Q238 136 246 135C253 120 304 135 345 116Q356 111 361 105" fill="#ffcf57"/>
+  <path d="M264 118L318 105" stroke="#fff09e" stroke-width="3"/>
+  <path d="M352 110Q361 108 361 104M330 104L334 103" stroke-width="3"/>
+  <path d="M306 72Q308 65 317 64M364 70Q377 65 384 72" stroke-width="3.3"/>
+  <!-- 头戴式耳机 -->
+  <path d="M290 92C281 40 332 11 381 20C444 26 456 63 456 99L443 101C444 50 421 38 381 32Q323 23 300 92Z" fill="#ffc947"/>
+  <path d="M306 54Q338 10 407 33" stroke="#fff29b" stroke-width="4"/>
+  <path d="M293 109Q279 95 288 80Q293 73 302 75L296 103Z" fill="#e9a336" stroke-width="3"/>
+  <g transform="translate(439 101) rotate(12)">
+   <rect x="-21" y="-33" width="37" height="67" rx="17" fill="#366d57"/>
+   <rect x="-12" y="-29" width="42" height="58" rx="18" fill="#ffbf3e"/>
+   <path d="M-5-11Q-5-24 9-23" stroke="#fff397" stroke-width="4"/>
+   <path d="M10-10L12-4L19-3L14 2L15 9L9 6L3 9L4 2L-1-3L6-4Z" fill="#fff4ac" stroke-width="2.2"/>
+  </g>
+  <!-- 打开的练习册 -->
+  <path d="M230 214L251 185L373 205L458 183L487 213L486 220H228Z" fill="#439776" stroke-width="3.5"/>
+  <path d="M237 214L259 183Q308 174 355 198Q391 175 451 184L479 214Q415 206 355 218Q310 205 237 214Z" fill="#ffe9af" stroke-width="3"/>
+  <path d="M242 206L263 178Q311 169 355 196Q385 172 448 178L470 206Q404 197 355 213Q306 197 242 206Z" fill="#fffef2" stroke-width="3.1"/>
+  <path d="M355 196V212M270 186Q290 183 309 189M263 194Q286 190 313 196M380 194Q403 185 427 186M383 199L410 194" stroke="#bacfc0" stroke-width="2.4"/>
+  <!-- 写字的翅膀 -->
+  <path d="M461 164Q480 182 459 201Q445 212 424 210L398 202Q387 197 395 192Q388 184 405 181Q426 178 434 163" fill="#fffdf1"/>
+  <path d="M395 192Q401 189 411 191M398 202Q404 198 412 200" stroke-width="2.5"/>
+  <g transform="translate(333 200) rotate(-28)" stroke-width="2.8">
+   <rect x="-6" y="-70" width="12" height="58" rx="1" fill="#f4ad35"/>
+   <path d="M-6-12L0 0L6-12Z" fill="#f9deb0"/>
+   <path d="M-6-66V-72Q-6-79 0-79Q6-79 6-72V-66Z" fill="#f6887b"/>
+   <path d="M-6-62H6" stroke="#fff7c2"/>
+  </g>
+  <path d="M305 157Q282 166 289 184Q294 197 316 189Q332 187 325 178Q335 167 316 166" fill="#fffdf1"/>
+  <path d="M325 178Q321 175 315 178" stroke-width="2.8"/>
+ </g>
+ <g transform="translate(502 178)" stroke-width="3">
+   <path d="M18 7Q40 0 37 16Q35 32 16 29L17 21Q29 23 29 14Q28 12 18 14" fill="#fffdf1"/>
+   <path d="M-19 0H22V28Q22 41 12 41H-9Q-19 41-19 28Z" fill="#fffdf1"/>
+   <ellipse cy="1" cx="1.5" rx="20.5" ry="4.5" fill="#bb7541"/>
+   <path d="M-7 17Q-4 10 1 16Q7 10 10 17Q12 22 1 29Q-11 21-7 17" fill="#f67c56" stroke="none"/>
+   <path d="M-4-12Q-12-20-5-27M9-13Q0-22 9-32" stroke="#fff9da" stroke-width="4"/>
+ </g>
+</g>
+</svg>
+</template>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<input type="file" id="restore" accept=".json,application/json" hidden>
+<div role="status" id="toast"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const date=i=>new Date(Date.UTC(2026,11,27+i)).toISOString().slice(0,10);
+const ix=d=>Math.round((Date.parse(d+'T00:00:00Z')-Date.UTC(2026,11,27))/86400000);
+const nowBJ=()=>new Date(Date.now()+28800000), dayNow=()=>ix(nowBJ().toISOString().slice(0,10));
+const dateStr=(i,y=false)=>{const [yr,m,d]=date(i).split('-');return (y?yr+'年':'')+Number(m)+'月'+Number(d)+'日'};
+const wd=i=>'日一二三四五六'[((i%7)+7)%7];
+const clock=sec=>pad(Math.floor(sec/60))+':'+pad(Math.floor(sec%60));
+const duration=m=>!m?'0 分钟':(m>=60?Math.floor(m/60)+' 小时':'')+(m%60?(m>60?' ':'')+m%60+' 分钟':'');
+const sum=(arr,fn)=>arr.reduce((a,t)=>a+fn(t),0);
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const courses={
+ law:{name:'思想道德与法治',short:'思法',icon:'law',color:'#cc7850',bg:'#fff0e3',end:15},
+ math:{name:'高等数学',full:'高等数学（二级，上）',short:'高数',icon:'math',color:'#417cca',bg:'#e8f2ff',end:16},
+ eng:{name:'大学英语',full:'大学英语（一）',short:'英语',icon:'eng',color:'#9170c4',bg:'#f2edff',end:17,time:'09:00–11:00'},
+ mil:{name:'军事理论与训练',short:'军事',icon:'mil',color:'#ae8229',bg:'#fff5d5',end:22},
+ chem:{name:'化学原理',short:'化学',icon:'chem',color:'#218b75',bg:'#dcf5ea',end:24}
+};
+const subs=Object.keys(courses), examtime=k=>courses[k].time||'14:30–16:30';
+const full=k=>courses[k].full||courses[k].name;
+const syllabus={
+ math:[
+ '函数与极限 · 复习定义，完成 10 道基础题','无穷小与极限运算 · 整理常用等价式','函数连续性 · 判断间断点，练习零点定理','导数定义与求导法则 · 复习复合函数','隐函数求导与微分 · 练习 8 道计算题','中值定理 · 对照条件完成 3 道证明题','洛必达法则与泰勒公式 · 归纳适用条件','导数应用 · 单调性、极值与凹凸性','不定积分 · 基本公式与换元积分法','分部积分法 · 归纳选取顺序，练习 8 题','定积分与微积分基本公式 · 练习变限积分','定积分应用 · 面积与体积，补课内遗漏','对照考试范围 · 补齐未学章节，重做例题','模拟练习 · 按考试时长独立完成一套卷','模拟卷订正 · 限时重做计算与证明错题','考前自测 · 默写公式，重做 5 道易错题','翻看错题本 · 核对定理条件与解题步骤'],
+ law:[
+ '绪论与人生观 · 画出知识框架，闭卷复述','人生价值 · 整理评价标准与案例要点','理想信念 · 默写关键概念，练习 5 道选择题','中国精神 · 区分民族精神和时代精神','爱国主义 · 练习一道材料分析题','社会主义核心价值观 · 梳理三个层面','道德的本质与作用 · 整理易混概念','中华传统美德与中国革命道德 · 练习辨析题','社会公德、职业道德与家庭美德 · 对比记忆','法律的本质和作用 · 梳理法治体系','宪法与法治思维 · 整理公民权利和义务','逐章闭卷回忆 · 补齐老师划出的重点','选择题专项 · 限时练习并订正错项','材料分析题 · 写出 3 道题的答题提纲','考前自测 · 默写核心要点，回看错题'],
+ eng:[
+ '摸底阅读 1 篇 · 整理 20 个生词和短语','课文精读 · 拆解 5 个长难句，复习昨日生词','听力精听 · 听写一段材料，核对原文','词汇与搭配 · 自测 30 个词，复习课后题','快速阅读 · 限时做 2 篇，定位原文依据','语法与句型 · 订正 10 道练习题','翻译训练 · 完成 5 句汉译英并对照修改','阅读理解 · 练习主旨题和推断题','课文复习 · 回顾后半学期单元重点词组','听力专项 · 练习 1 组对话，复听错题','写作练习 · 独立写一篇短文并修改','复习课内词汇 · 练习完形与选词填空','翻译与写作 · 整理常用句型，完成限时练习','综合练习 · 听力、阅读限时自测','复盘薄弱题型 · 复习课后练习与错词','限时模拟 · 按老师给出的题型完成一套题','模拟题订正 · 复听听力，分析阅读错因','考前回顾 · 默写作文句型，检查高频错词与答题顺序'],
+ chem:[
+ '物质的量与溶液浓度 · 核对单位，练习换算','气体与溶液 · 整理公式，完成课后例题','热力学基础 · 区分内能、焓与反应热','盖斯定律 · 计算反应焓变，核对正负号','熵与吉布斯自由能 · 判断反应方向','化学平衡 · 书写平衡常数与反应商','平衡移动 · 练习三段式计算','化学反应速率 · 复习速率方程与影响因素','酸碱平衡 · 计算强弱酸碱溶液的 pH','缓冲溶液 · 练习同离子效应与近似条件','溶度积 · 判断沉淀生成和溶解','酸碱与沉淀 · 重做 3 道典型错题','氧化还原 · 配平 5 个反应方程式','原电池 · 区分正负极，写出电极反应','电极电势 · 整理能斯特方程适用条件','氧化还原综合 · 练习电动势的计算','原子结构 · 量子数与核外电子排布','元素周期律 · 比较半径、电离能与电负性','化学键与分子结构 · 判断键型和空间构型','晶体与分子间作用力 · 比较物质性质','配位化合物 · 练习命名、配位数和构型','配位平衡 · 复习稳定常数与相关计算','逐章对照教学大纲 · 补齐课堂遗漏','重点例题 · 归纳老师强调的计算方法','综合计算 · 热力学与化学平衡专项','综合计算 · 酸碱平衡、沉淀与氧化还原','结构专题 · 重做课后题并画出知识图','易错题复盘 · 闭卷讲解 5 道典型题','真题模拟 · 按考试时长独立完成','模拟卷订正 · 分类整理失分原因','薄弱章补练 · 限时重做同类题','综合自测 · 做最后一套模拟卷','考前收尾 · 默写公式，检查单位、条件与易错符号'],
+ mil:[
+ '对照老师划定范围 · 建立章节清单','中国国防 · 整理国防法规、动员与建设','国防知识 · 闭卷自测，整理错题','国家安全 · 画出总体国家安全观框架','周边安全环境 · 复习课内案例','军事思想 · 梳理基本概念和发展脉络','军事思想 · 对照课件练习选择题','现代战争 · 比较不同形态的特征','信息化装备 · 整理分类和特点','综合自测 · 限时完成一套练习','考前复盘 · 订正错题，默写重点']
+};
+function prescription(i){
+ if(i<0||i>=24)return {};
+ if(i<11)return {math:[120],law:[90],eng:[60],chem:[90]};
+ if(i<15)return {law:[120],math:[120],eng:[90],chem:[30]};
+ if(i===15)return {math:[120,60],eng:[120],chem:[60]};
+ if(i===16)return {eng:[90,90],chem:[120],mil:[60]};
+ if(i<22)return {chem:[120,90],mil:[90,60]};
+ return {chem:[120,120,120]};
+}
+function seed(){
+ let tasks=[], idx={math:0,chem:0,mil:0,eng:0,law:0};
+ for(let i=0;i<24;i++){
+   const q=prescription(i);
+   for(let k in q)for(const min of q[k]){
+     const j=idx[k]++;
+     tasks.push({id:k+j,k,title:syllabus[k][j],base:i,day:i,min,orig:min,done:null,log:{}});
+   }
+ }
+ return {v:1,tasks,asOf:0,focus:25,session:null,adjusted:0};
+}
+const KEY='sg-review-2026-personal-v1';
+let db=seed(),saved=true, today=dayNow(),selected=clamp(today,0,24),page='home',viewCourse='',focusID='',mode='',activeFilter='all';
+const get=id=>db.tasks.find(t=>t.id===id), actual=t=>sum(Object.values(t.log),x=>x);
+const complete=t=>t.done!==null, remaining=t=>complete(t)?0:Math.max(0,t.min*60-actual(t));
+const due=i=>subs.filter(k=>courses[k].end===i);
+const dayTasks=i=>db.tasks.filter(t=>t.day===i);
+const courseTasks=k=>db.tasks.filter(t=>t.k===k);
+const credited=i=>sum(db.tasks,t=>(t.log[i]||0)+(t.done===i?Math.max(0,t.min*60-actual(t)):0));
+function valid(b){
+ const int=Number.isInteger;
+ if(!b||b.v!==1||!int(b.asOf)||!int(b.focus)||b.focus<1||b.focus>120||!Array.isArray(b.tasks)||b.tasks.length>1500)return false;
+ return new Set(b.tasks.map(t=>t.id)).size===b.tasks.length && b.tasks.every(t=>
+  /^[a-z0-9]{1,35}$/.test(t.id)&&subs.includes(t.k)&&typeof t.title==='string'&&t.title.length<=150&&int(t.day)&&t.day>=0&&t.day<courses[t.k].end&&int(t.base)&&t.base>=0&&t.base<courses[t.k].end&&
+  int(t.min)&&t.min>0&&t.min<=600&&int(t.orig)&&t.orig>=1&&t.orig<=600&&(t.done===null||int(t.done))&&t.log&&typeof t.log==='object'&&Object.entries(t.log).every(([k,n])=>/^-?\d{1,6}$/.test(k)&&int(n)&&n>=0&&n<=86400));
+}
+try{const text=localStorage.getItem(KEY);if(text){const b=JSON.parse(text);if(valid(b))db=b;else saved=false}}catch{saved=false}
+function save(){if(saved)try{localStorage.setItem(KEY,JSON.stringify(db))}catch{saved=false}const el=$('#warning');if(el)el.hidden=saved}
+function logSeconds(t,start,end){
+ for(let a=Math.floor(start/1000),b=Math.floor(end/1000);a<b;){
+   const i=ix(new Date(a*1000+28800000).toISOString().slice(0,10));
+   const next=Math.min(b,Date.parse(date(i+1)+'T00:00:00+08:00')/1000);
+   t.log[i]=(t.log[i]||0)+next-a;a=next;
+ }
+}
+function settle(pause=false){
+ let s=db.session;if(!s||s.at==null)return false;
+ const now=Date.now(),t=get(s.id);if(!t||complete(t)){db.session=null;save();return false}
+ if(!pause&&now<s.at+s.left*1000)return false;
+ const delta=clamp(Math.floor((now-s.at)/1000),0,s.left);
+ logSeconds(t,s.at,s.at+delta*1000);
+ s.left-=delta;s.at=null;save();return !s.left;
+}
+function liveLeft(){
+ const s=db.session;return !s?0:s.at===null?s.left:clamp(s.left-Math.floor((Date.now()-s.at)/1000),0,s.left)
+}
+function missedManual(){
+ return db.tasks.filter(t=>t.manual&&!complete(t)&&t.day<today&&courses[t.k].end>today);
+}
+function replan(){
+ if(today<=db.asOf)return;
+ db.asOf=today;db.adjusted=0;
+ if(today<24)for(const k of subs){
+  const end=courses[k].end;if(today>=end)continue;
+  const left=courseTasks(k).filter(t=>!complete(t)&&!t.manual).sort((a,b)=>a.base-b.base);
+  const late=left.filter(t=>t.day<today);
+  if(!late.length)continue;
+  db.adjusted+=late.length;
+  const slots=[];
+  for(let d=today;d<end;d++){
+   let cap=sum(prescription(d)[k]||[],m=>m)-sum(dayTasks(d).filter(t=>t.k===k&&(complete(t)||t.manual)),t=>t.min);
+   if(cap>0)slots.push({d,cap});
+  }
+  if(!slots.length)slots.push({d:end-1,cap:Math.max(5,sum(left,t=>t.orig))});
+  let total=sum(slots,s=>s.cap), weight=sum(left,t=>Math.max(5,t.orig-Math.floor(actual(t)/60)));
+  let pos=0,spent=0;
+  for(let n=0;n<left.length;n++){
+   const t=left[n],w=Math.max(5,t.orig-Math.floor(actual(t)/60)),s=slots[pos];
+   const nMin=Math.max(5,Math.round(total*w/weight/5)*5);
+   t.day=s.d;
+   t.min=Math.min(600,nMin+Math.floor(actual(t)/60));
+   total-=nMin;weight-=w;spent+=nMin;
+   if(pos+1<slots.length && (spent>=s.cap || spent>=s.cap-0.5*nMin || left.length-n<=slots.length-pos)){
+    pos++;spent=0;
+   }
+  }
+  // 以每天原有的学科配额为上限，保留每个条目，压缩可用的复习时间。
+  for(const s of slots){
+   const arr=left.filter(t=>t.day===s.d);let cap=s.cap;
+   let all=sum(arr,t=>Math.max(5,t.min-Math.floor(actual(t)/60)));
+   arr.forEach((t,i)=>{
+    const used=Math.floor(actual(t)/60),m=Math.max(5,t.min-used);
+    const share=Math.max(5,Math.min(cap-5*(arr.length-1-i),Math.round(m*cap/all/5)*5));
+    t.min=Math.min(600,used+share);all-=m;cap-=share;
+   })
+  }
+ }
+ save();
+}
+function listDay(i){
+ const order=Object.keys(prescription(i));
+ return dayTasks(i).sort((a,b)=>Number(complete(a))-Number(complete(b))||Number(b.base<i)-Number(a.base<i)||order.indexOf(a.k)-order.indexOf(b.k)||a.base-b.base);
+}
+function streak(){
+ let n=0;for(let d=credited(today)?today:today-1;d>=0&&credited(d)>0;d--)n++;
+ return n;
+}
+
+
+const icon=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const button=(action,label,cls='btn',extra='')=>'<button type="button" class="'+cls+'" data-act="'+action+'" '+extra+'>'+label+'</button>';
+const smallBtn=(a,n,label,cls='')=>button(a,icon(n),'iconbtn '+cls,'aria-label="'+label+'" title="'+label+'"');
+const courseStyle=k=>'style="--fg:'+courses[k].color+';--bg:'+courses[k].bg+'"';
+const pict=k=>'<span class="boxicon" '+courseStyle(k)+'>'+icon(courses[k].icon)+'</span>';
+const box=(title,n,side='')=>'<div class="title"><h2>'+icon(n)+title+'</h2>'+side+'</div>';
+const msg=(s,type='')=>'<div class="msg '+type+'">'+icon('bell')+'<span>'+s+'</span></div>';
+const explainer='章节按常见教学顺序拟定。对照课件和老师划定的范围，点任务标题即可修改。';
+const when=i=>i===today?'今天':i===today+1?'明天':dateStr(i);
+const nextExam=()=>subs.find(k=>courses[k].end>today||courses[k].end===today&&nowBJ().toISOString().slice(11,16)<examtime(k).slice(-5));
+const dayData=i=>{let tasks=listDay(i);return {tasks,finished:tasks.filter(complete).length,minutes:sum(tasks,t=>t.min)}};
+function ring(p,center,timer=false){
+ const c=2*Math.PI*45;
+ return '<div class="ring"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#e6f2e8" stroke-width="'+(timer?5:9)+'"/><circle id="'+(timer?'dial':'gauge')+'" cx="50" cy="50" r="45" fill="none" stroke="#309265" stroke-width="'+(timer?5:9)+'" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+c*(1-clamp(p,0,1))+'"/></svg>'+center+'</div>'
+}
+function hero(){
+ const {tasks,finished}=dayData(today),t=tasks.find(t=>!complete(t)),key=nextExam();
+ const hour=nowBJ().getUTCHours(),h=hour<6?'夜深了':hour<11?'早上好':hour<14?'中午好':hour<18?'下午好':'晚上好';
+ let headline=h+'，今天也要<em>加油呀！</em>';
+ let sub=key?'距离'+(key==='law'?'首场考试':courses[key].name+'考试')+'还有 <b>'+ (courses[key].end-today)+'</b> 天':'本学期期末考试已经结束。';
+ if(key&&courses[key].end===today)sub='今天 '+examtime(key)+' 考'+courses[key].name+'，记得提前到场。';
+ if(t&&!(key&&courses[key].end===today))sub+='，先从'+courses[t.k].name+'开始吧。';
+ if(!t&&tasks.length){headline='今天的任务，<em>全部完成！</em>';sub='已完成 '+finished+' 项任务，给自己一点休息时间。'}
+ if(!key){headline='期末收官，<em>辛苦啦！</em>';sub='回顾这段时间的学习记录，看看自己走了多远。'}
+ if(!t&&key&&today===24)headline='最后一场，<em>稳稳发挥！</em>';
+ const go=db.session?button('current',icon('timer')+'<span id="live">'+timerLabel()+'</span>','btn primary'):t?button('focus:'+t.id,icon('play')+'开始专注','btn primary'):button(key?'calendar':'courses',icon(key?'cal':'book')+(key?'查看安排':'查看学习记录'),'btn primary');
+ return '<section class="hero">'+$('#art').innerHTML+'<div class="heroText"><div class="date">'+icon('cal')+dateStr(today,true)+'<span>·</span>星期'+wd(today)+'</div><h1>'+headline+'</h1><p>'+sub+'</p><div class="actions">'+go+'</div></div></section>'
+}
+function row(t,detail=false){
+ const k=t.k,c=courses[k],checked=complete(t),s=db.session?.id===t.id;
+ const done=actual(t),mark=checked?'取消完成':'标记完成';
+ const tag=(!checked&&t.base<today&&c.end>today)?'<span class="tiny">补学</span>':'';
+ const status=checked?'已完成':s?timerLabel():done?('已专注 '+Math.floor(done/60)+' 分钟'):'';
+ const line=detail?dateStr(t.day)+' 周'+wd(t.day)+(status?' · '+status:''):esc(t.title)+(status&&!checked?' · '+status:'');
+ return '<div class="task '+(checked?'done':'')+'">'+button('check:'+t.id,checked?icon('check'):'','check '+(checked?'yes':''),'role="checkbox" aria-checked="'+checked+'" title="'+mark+'" aria-label="'+mark+' '+c.name+' '+esc(t.title)+'"')+
+ (detail?'':pict(k))+'<button class="taskbody" type="button" data-act="edit:'+t.id+'"><span class="taskname">'+(detail?esc(t.title):c.name)+tag+'</span><span class="detail">'+line+'</span><small class="mobilemin">'+t.min+' 分钟</small></button>'+
+ '<span class="inline slot">'+icon('clock')+t.min+' 分钟</span>'+
+ (!checked?smallBtn('focus:'+t.id,s?'timer':'play',(s?'继续':'开始')+c.name+'专注','play'):'<span class="tag">已完成</span>')+
+ smallBtn('edit:'+t.id,'more','编辑'+c.name+'任务','more')+'</div>'
+}
+function taskPanel(i,home=false){
+ const {tasks,finished,minutes}=dayData(i);
+ let extra='';
+ if(home&&db.adjusted&&i<24)extra+=msg('已将 '+db.adjusted+' 项未完成任务重新排到考前，部分复习时间已压缩。优先做老师强调的题型。','warn');
+ if(home&&missedManual().length){const t=missedManual()[0];extra+=msg('有 '+missedManual().length+' 项自定任务已过计划日期。'+button('edit:'+t.id,'调整'+courses[t.k].name+'任务','textbtn'),'warn')}
+ if(i===16)extra+=msg('明早 9:00 大学英语开考。今晚备好证件和考试用品，明天记得提前到场。','warn');
+ if(due(i).length){
+  const k=due(i)[0];
+  extra+=msg(full(k)+' · '+examtime(k)+'。请预留路程和候考时间，'+(i===24?'考前只回顾要点。':i===17?'上午考完再开始复习。':'考试和休息优先。'),'warn');
+ }
+ if(minutes>360)extra+=msg('本日安排共 '+duration(minutes)+'，超过 6 小时。可点任务名称调整时长或日期。','warn');
+ if(i>today&&minutes&&!due(i).length)extra+=msg('计划学习 '+duration(minutes)+'。需要提前学习时，可以直接开始专注或打勾。');
+ const ad=i>=0&&i<24&&i>=today?button('add:'+i,icon('plus')+'添加任务','textbtn'):'';
+ let content=tasks.map(t=>row(t)).join('');
+ if(!content)content='<div class="empty">'+icon(i>=24?'flag':'cal')+'<span>'+(i===24?'今天是最后一场，记得核对考试通知。':i>24?'考试周已结束。':i<today?'当天没有已保留的任务记录。':'当天没有安排复习任务。')+'</span></div>';
+ return '<section class="card taskcard">'+box((home?'今日任务':dateStr(i)+' · 周'+wd(i))+' <span class="count">'+finished+' / '+tasks.length+'</span>','list',ad)+extra+content+'</section>';
+}
+function progress(){
+ const mins=Math.floor(credited(today)/60),target=today>=0&&today<24?360:0,p=target?Math.min(1,mins/target):0;
+ return '<section class="card progress">'+box('今日进度','target','<span class="streak">'+icon('fire')+'连续 '+streak()+' 天</span>')+'<div class="meter">'+ring(p,'<b>'+Math.floor(p*100)+'<span>%</span></b>')+'<div class="stats"><div class="statline"><span class="muted">已学习</span><strong class="green">'+duration(mins)+'</strong></div><div class="statline"><span class="muted">今日目标</span><strong>'+(target?'6 小时':'休整')+'</strong></div></div></div></section>';
+}
+function examPanel(){
+ const next=nextExam();
+ return '<section class="card examcard">'+box('考试倒计时','flag',button('exams','考试安排'+icon('chevron'),'textbtn'))+subs.map(k=>{
+ const c=courses[k],d=c.end,r=d-today,ended=r<0||(r===0&&k!==next);
+ return button('exam:'+k,'<span class="examdate" '+courseStyle(k)+'><span>1月</span><strong>'+date(d).slice(-2)+'</strong></span><span class="examcontent"><b>'+c.name+'</b><small>'+examtime(k)+'</small></span><span class="leftdays '+(k===next?'soon':'')+'">'+(ended?'已结束':r===0?'今天':'<strong>'+r+'</strong> 天')+'</span>','exam')
+ }).join('')+'</section>';
+}
+function history(){
+ let start=clamp(today-3,0,18);
+ return '<section class="card history">'+box('学习打卡','cal',button('calendar','复习日历'+icon('chevron'),'textbtn'))+'<div class="week">'+Array.from({length:7},(_,j)=>{
+ let i=j+start,ok=credited(i)>0;
+ return button('day:'+i,'<span>'+(i===today?'今天':'周'+wd(i))+'</span><i>'+(ok?icon('check'):Number(date(i).slice(-2)))+'</i>','historyday '+(i===today?'now ':'')+(ok?'hit':''),'title="'+dateStr(i)+' 已学 '+duration(Math.floor(credited(i)/60))+'"')
+ }).join('')+'</div><p class="hint">完成一项任务或记录专注时间，自动点亮当天。'+(today>=0&&today<24?(credited(today)>=21600?' 今天的 6 小时目标已达成！':' 今天还差 '+duration(360-Math.floor(credited(today)/60))+' 达到目标。'):'')+'</p><div style="margin-top:10px">'+button('report',icon('edit')+'生成今日打卡小结','textbtn')+'</div></section>';
+}
+function home(){
+ return hero()+'<div class="grid homegrid"><div class="stack studycol">'+taskPanel(today,true)+history()+'</div><div class="stack side homeaside">'+progress()+examPanel()+'</div></div>';
+}
+function subheader(title,sub,btn=''){return '<div class="subhead"><div><h1>'+title+'</h1><p>'+sub+'</p></div>'+btn+'</div>'}
+function calendar(){
+ let grid='日一二三四五六'.split('').map(w=>'<div class="calcol">周'+w+'</div>').join('');
+ for(let i=0;i<=24;i++){
+   const {minutes,tasks,finished}=dayData(i);
+   const tests=due(i),label=tests.length?courses[tests[0]].short+'考试':i===today?'今天':tasks.length&&finished===tasks.length?'已完成':minutes?(minutes%60?minutes+'分':minutes/60+'h'):'—';
+   grid+=button('pick:'+i,'<span>'+(i===0?'12/27':i===5?'1/1':Number(date(i).slice(-2)))+'</span><small>'+label+'</small>','daybutton '+(i===selected?'chosen ':'')+(i===today?'current ':'')+(tests.length?'test':''),'aria-label="'+dateStr(i)+' '+label+'" aria-pressed="'+(i===selected)+'"');
+ }
+ return subheader('复习日历','2026 年 12 月 27 日至 2027 年 1 月 20 日 · 北京时间',button('pick:'+clamp(today,0,24),'回到今天','btn soft'))+
+ '<div class="grid calgrid"><div class="stack calcolwrap"><section class="card">'+box('12 月 — 1 月','cal','<span class="calhint muted"><i></i>考试日</span>')+'<div class="calendar">'+grid+'</div><p class="hint">选择日期查看当天任务。考前一天结束该科安排，未完成的建议任务会在次日重新分配。</p></section>'+taskPanel(selected)+'</div><div class="stack side">'+examPanel()+'<section class="card">'+box('复习节奏','book')+'<p class="hint">12 月 27 日起以四门基础课为主。1 月 7 日增加思法和英语的时间。1 月 12 日开始军事理论，1 月 18 日起集中复习化学。</p></section></div></div>';
+}
+function courseView(){
+ const k=viewCourse||'math',all=courseTasks(k).sort((a,b)=>a.day-b.day);
+ const subset=all.filter(t=>activeFilter==='all'||complete(t)===(activeFilter==='done'));
+ return subheader('课程进度','已完成 '+db.tasks.filter(complete).length+' / '+db.tasks.length+' 项学习任务 · 进度按已勾选的任务数计算',button('planinfo',icon('book')+'计划说明','btn soft'))+
+ '<div class="courses">'+subs.map(s=>{
+ const a=courseTasks(s),n=a.filter(complete).length,p=a.length?Math.round(n*100/a.length):0;
+ return button('course:'+s,'<span class="row">'+pict(s)+'<span class="muted">'+(courses[s].end<today?'已考':courses[s].end===today?'今天考试':'还剩 '+(courses[s].end-today)+' 天')+'</span></span><b>'+courses[s].name+'</b><small>'+dateStr(courses[s].end)+'</small><div class="track"><i style="width:'+p+'%"></i></div><span class="row"><span>'+n+' / '+a.length+' 项</span><span>'+p+'%</span></span>','card course '+(s===k?'selected':''),courseStyle(s)+' aria-pressed="'+(s===k)+'"')
+ }).join('')+'</div><section class="card compact">'+box(full(k),'book',today<courses[k].end?button('new:'+k,icon('plus')+'添加任务','textbtn'):'')+
+ '<div class="sectionline"><span class="hint">'+explainer+'</span><div class="choices">'+['全部','待完成','已完成'].map((a,i)=>{let v=['all','todo','done'][i];return button('filter:'+v,a,activeFilter===v?'on':'')}).join('')+'</div></div>'+
+ (subset.map(t=>row(t,true)).join('')||'<div class="empty">当前分类暂无任务</div>')+'</section>';
+}
+function render(){
+ $('#nav').innerHTML=[['home','home','今日学习'],['calendar','cal','复习日历'],['courses','book','课程进度']].map(([id,ic,title])=>'<button data-go="'+id+'" class="'+(page===id?'active':'')+'" '+(page===id?'aria-current="page"':'')+'>'+icon(ic)+title+'</button>').join('');
+ $('#app').innerHTML=(page==='home'?home():page==='calendar'?calendar():courseView())+'<div class="bottom">'+icon('clock')+'北京时间 · 进度保存在当前浏览器 <span>·</span> <button data-act="settings">设置与备份</button>'+(db.session&&page!=='home'?button('current',icon('timer')+'返回专注','textbtn'):'')+'</div>';
+ $('#warning').hidden=saved;
+}
+
+const modal=$('#modal');
+let toastID;
+function toast(text){
+ clearTimeout(toastID);$('#toast').textContent=text;$('#toast').classList.add('show');
+ toastID=setTimeout(()=>$('#toast').classList.remove('show'),3100);
+}
+function show(title,html,kind='info'){
+ mode=kind;
+ modal.innerHTML='<div class="row dialoghead"><h2 id="dialogTitle">'+title+'</h2>'+smallBtn('close','x','关闭')+'</div>'+html;
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;
+}
+function closeDialog(){mode='';if(modal.open)modal.close()}
+function redraw(text){save();closeDialog();render();if(text)toast(text)}
+function goto(p){
+ closeDialog();page=p;render();
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function confirmAction(title,text,label,fn){
+ show(title,'<p>'+esc(text)+'</p><div class="actions">'+button('close','取消','btn soft')+'<button id="confirm" class="btn">'+label+'</button></div>');
+ $('#confirm').onclick=fn;
+}
+function examDetails(k){
+ let c=courses[k];
+ show(full(k),'<div class="inline">'+pict(k)+'<div><h3 style="margin:0">'+dateStr(c.end,true)+' · 周'+wd(c.end)+'</h3><p>'+examtime(k)+'</p></div></div><h3>考前核对</h3><p>带好证件和允许使用的文具，留出路程和入场时间。'+(k==='eng'?'英语上午 9 点开考，请提前安排出发。':'考试地点请在出发前核对最新通知。')+'</p><h3>信息说明</h3><p>这里只保留课程、日期和时间。考试地点等信息请以最新通知为准。</p><div class="actions">'+button('day:'+c.end,'考试当天','btn soft')+button('course:'+k,'复习清单')+'</div>');
+}
+function settings(){
+ show('计划设置与备份','<p>个人期末复习 · 每天学习 6 小时 · 北京时间</p><h3>每次专注时长</h3><div class="choices">'+[15,25,45,60].map(n=>button('set:'+n,n+' 分钟',db.focus===n?'on':'')).join('')+'</div><p class="hint">从下一轮计时开始生效。正在计时的任务不受影响。</p><h3>每天 08:30 打卡提醒</h3><p>提醒由聊天中的定时任务发送。网页关闭后也可以在聊天中查看，修改提醒请回到聊天里说。网页进度不会自动同步到聊天。</p><h3>保存学习进度</h3><p>请用同一浏览器打开原文件。移动文件、清除网站数据或更换设备前，请先导出备份。导入会替换本地计划，备份不含运行中的计时器。</p><div class="actions" style="justify-content:flex-start;margin:14px 0">'+button('export','导出备份')+button('import','导入备份','btn soft')+'</div>'+button('planinfo','查看计划与打卡规则 '+icon('chevron'),'textbtn'));
+}
+function planInfo(){
+ show('计划与打卡规则','<p>'+explainer+'</p><h3>从现在到考试</h3><p>2026 年 12 月 27 日至 2027 年 1 月 19 日，默认每天 6 小时。考试日请自行避开考场时间，必要时缩短复习。1 月 20 日仅安排最后一场考试。</p><h3>任务与时间分开记录</h3><p>每次专注结束或暂停时，记录实际用时。手动勾选代表学完任务，按计划时长补足尚未计时的部分。取消勾选会撤回补计时长，保留已专注时间。</p><h3>漏学后如何安排</h3><p>每天首次打开时，系统会按科目把未完成的建议任务分摊到剩余复习日。复习时间不足时会缩短每项的建议时长，请优先保留老师强调的内容。手动修改、添加的任务保留所选日期，若过期可在课程进度中调整。</p><h3>提醒与考试</h3><p>网页按北京时间显示，提醒独立于网页运行。考试地点等信息请以最新通知为准。</p><div class="actions">'+button('close','知道了')+'</div>');
+}
+function toggleDone(id){
+ const t=get(id);if(!t)return;
+ if(db.session?.id===id){settle(true);db.session=null}
+ t.done=complete(t)?null:today;
+ const d=dayData(today);
+ redraw(!complete(t)?'已撤销打勾，保留实际专注时间':d.tasks.length&&d.finished===d.tasks.length?'今天的任务都完成了，辛苦啦！':'已完成「'+courses[t.k].name+'」 · 今天已学 '+duration(Math.floor(credited(today)/60)));
+}
+function editTask(t,day=today,k=''){
+ const id=t?.id||'',d=t?t.day:day;
+ const allowed=subs.filter(s=>t?s===t.k:courses[s].end>d);
+ if(!allowed.length)return toast('这一天已没有待考科目');
+ const key=t?t.k:k||allowed[0];
+ const options=allowed.map(s=>'<option value="'+s+'" '+(s===key?'selected':'')+'>'+full(s)+'</option>').join('');
+ const minDay=Math.max(0,t?Math.min(t.day,today):today);
+ show(t?'编辑学习任务':'添加学习任务','<form id="taskform"><label>课程<select id="subject" '+(t?'disabled':'')+'>'+options+'</select></label><label>学习内容<textarea required maxlength="150" rows="3" id="tasktext" placeholder="例如：重做第 3 章课后错题，整理 3 个易错点">'+esc(t?.title||'')+'</textarea></label><div class="fields"><label>复习日期<input type="date" required id="plandate" min="'+date(minDay)+'" max="'+date(courses[key].end-1)+'" value="'+date(d)+'"></label><label>时长（分钟）<input type="number" required id="mins" value="'+(t?.min||30)+'" min="1" max="600" step="1" inputmode="numeric"></label></div><p class="hint" id="capacity"></p><p class="hint">修改后固定在所选日期。请按实际教学范围调整，复习日需早于该科考试日。</p><div class="actions" style="margin-top:0">'+(id?button('delete:'+id,'删除任务','danger'):'')+button('close','取消','btn soft')+'<button class="btn" type="submit">保存任务</button></div></form>','edit');
+ const form=$('#taskform'),subject=$('#subject'),when=$('#plandate'),mins=$('#mins'),desc=$('#tasktext');
+ const feedback=()=>{
+  when.max=date(courses[subject.value].end-1);
+  const total=sum(dayTasks(ix(when.value)).filter(x=>x.id!==id),x=>x.min)+Number(mins.value);
+  $('#capacity').textContent='当天共 '+duration(total)+(total>360?'，超出目标 '+duration(total-360)+'，建议缩短其他任务。':'。');
+  desc.setCustomValidity('');
+ };
+ form.oninput=feedback;feedback();
+ form.onsubmit=e=>{
+   e.preventDefault();const title=desc.value.trim();if(!title){desc.setCustomValidity('请写下具体的学习内容');desc.reportValidity();return}
+   let day=ix(when.value),k=subject.value,min=Number(mins.value);
+   if(!Number.isInteger(day)||day<minDay||day>=courses[k].end)return;
+   if(t){Object.assign(t,{title,day,base:day,min,orig:min,manual:true})}
+   else db.tasks.push({id:'u'+Date.now().toString(36),k,title,day,base:day,min,orig:min,done:null,log:{},manual:true});
+   if(page==='calendar')selected=day;
+   if(page==='courses'){viewCourse=k;activeFilter='all'}
+   redraw('已保存到 '+dateStr(day));
+ };
+}
+function removeTask(id){
+ const t=get(id);confirmAction('删除这项任务？',t.title+'。删除也会移除这项任务的打卡和专注记录。','确认删除',()=>{
+  if(db.session?.id===id)db.session=null;
+  db.tasks=db.tasks.filter(x=>x.id!==id);redraw('已删除任务');
+ });
+}
+let chosen=25;
+function timerLabel(){let s=db.session;return !s?'开始专注':s.left===0?'本轮结束':(s.at?'专注中 ':'已暂停 ')+clock(liveLeft())}
+function openFocus(id){
+ const t=get(id);if(!t||complete(t))return;
+ if(db.session&&db.session.id!==id){
+  return confirmAction('切换专注任务？','当前任务是'+courses[get(db.session.id).k].name+'。切换会结束本轮并保留实际用时。','保留用时并切换',()=>{settle(true);db.session=null;save();render();openFocus(id)});
+ }
+ focusID=id;
+ chosen=Math.min(db.focus,Math.ceil(remaining(t)/60)||db.focus);
+ timerPanel();
+}
+function timerPanel(){
+ const t=get(focusID);if(!t)return;
+ const s=db.session,running=!!s?.at,finished=s&&s.left===0;
+ const now=s?liveLeft():chosen*60,started=s&&s.left!==s.length;
+ show('专注学习','<div class="timerface">'+pict(t.k)+'<h3>'+courses[t.k].name+'</h3><p>'+esc(t.title)+'</p>'+
+ ring(1-now/(s?s.length:chosen*60),'<b id="digits">'+clock(now)+'</b><small id="status">'+(running?'正在专注':finished?'本轮完成，休息一下':s?'已暂停':'准备开始')+'</small>',true)+
+ (!s?'<div class="choices">'+[...new Set([15,25,45,60,chosen])].sort((a,b)=>a-b).map(n=>button('length:'+n,n+' 分钟',chosen===n?'on':'')).join('')+'</div>':'')+
+ '<small>已计时 '+duration(Math.floor(actual(t)/60))+' · 任务目标 '+t.min+' 分钟</small></div><div class="timerctrl">'+(finished?button('again','再来一轮','btn soft'):running?button('pause',icon('pause')+'暂停'):button('run',icon('play')+(started?'继续':'开始计时')))+
+ (s&&!finished?button('stop','结束本轮','btn soft'):button('check:'+t.id,icon('check')+'完成任务',finished?'btn':'btn soft'))+'</div>'+
+ (s&&!finished?button('check:'+t.id,'已学完，勾选任务','textbtn timerfoot'):'')+
+ '<p class="hint" style="text-align:center;margin-top:12px">勾选任务会按计划补足未计时的部分。'+(running?'收起窗口后继续计时。':'')+'</p>','timer');
+}
+function runTimer(){
+ if(!db.session)db.session={id:focusID,length:chosen*60,left:chosen*60,at:null};
+ if(!db.session.left)return;
+ db.session.at=Date.now();save();render();timerPanel();
+}
+function updateClock(){
+ const finished=settle();
+ if(dayNow()!==today){
+   if(db.session?.at){settle(true);if(db.session.left)db.session.at=Date.now()}
+   today=dayNow();selected=clamp(today,0,24);replan();render();
+ }
+ if(finished){
+  render();if(mode==='timer')timerPanel();else toast('本轮专注结束，起来活动一下吧');
+ }
+ if(db.session){
+   const s=db.session,left=liveLeft();
+   if($('#live'))$('#live').textContent=timerLabel();
+   if(mode==='timer'&&$('#digits')){
+    $('#digits').textContent=clock(left);
+    $('#dial').setAttribute('stroke-dashoffset',2*Math.PI*45*left/s.length);
+   }
+   document.title=(s.at?clock(left)+' · ':s.left?'已暂停 · ':'本轮结束 · ')+'拾光自习室';
+ }else document.title='拾光自习室 · 个人期末复习';
+}
+function backup(){
+ if(db.session?.at){settle(true);if(db.session.left)db.session.at=Date.now();save();render()}
+ const b=new Blob([JSON.stringify({...db,session:null},null,2)],{type:'application/json'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(b);link.download='拾光学习记录-'+date(today)+'.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+}
+$('#restore').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+  if(file.size>4000000)throw Error();
+  const obj=JSON.parse(await file.text());if(!valid(obj))throw Error();
+  confirmAction('导入备份？','将用备份中的 '+obj.tasks.length+' 项任务替换当前进度，当前计时会停止。','导入并替换',()=>{
+   db=obj;db.session=null;db.adjusted=0;saved=true;replan();redraw('备份已导入');
+  });
+ }catch{show('导入失败','<p>请使用从拾光自习室导出的 JSON 文件。原进度已保留。</p>')}
+};
+function report(){
+ const doneToday=db.tasks.filter(t=>t.done===today),todo=listDay(today).filter(t=>!complete(t));
+ const learned=duration(Math.floor(credited(today)/60));
+ const summary=dateStr(today)+' 学习打卡 · 已学 '+learned+(today<24?' / 6 小时':'')+'\n'+
+  '已完成：'+(doneToday.map(t=>courses[t.k].name+'（'+t.title+'）').join('、')||'暂未勾选')+'\n'+
+  '今天待完成：'+(todo.map(t=>courses[t.k].name+'（'+t.title+'）').join('、')||'无')+'\n'+
+  '今天最需要帮助的地方：';
+ show('今日打卡小结','<p>可以在末尾写上卡住的地方，复制后发到本对话，让下一次提醒更贴合你的进度。</p><textarea id="summary" rows="8" aria-label="打卡内容" style="margin:15px 0">'+esc(summary)+'</textarea><div class="row"><small id="copymsg">仅包含已结算的专注时间。</small>'+button('copy','复制小结')+'</div>');
+}
+async function copyText(){
+ const t=$('#summary');t.focus();t.select();
+ try{await navigator.clipboard.writeText(t.value);$('#copymsg').textContent='已复制，可粘贴到聊天里。'}
+ catch{let ok=false;try{ok=document.execCommand('copy')}catch{}
+  $('#copymsg').textContent=ok?'已复制，可粘贴到聊天里。':'内容已选中，可手动复制。'}
+}
+function command(a,id){
+ switch(a){
+ case 'close':closeDialog();break;
+ case 'report':report();break;
+ case 'copy':copyText();break;
+ case 'settings':settings();break;
+ case 'planinfo':planInfo();break;
+ case 'course':viewCourse=id;activeFilter='all';goto('courses');break;
+ case 'filter':activeFilter=id;render();break;
+ case 'calendar':goto('calendar');break;
+ case 'courses':goto('courses');break;
+ case 'exams':show('期末考试安排','<p>2027 年 1 月 · 个人复习计划</p>'+examPanel().replace(/<div class="title">.*?<\/div>/,'')+'<p style="margin-top:12px">点选一场考试查看完整课程名和考前提示。</p>');break;
+ case 'exam':examDetails(id);break;
+ case 'pick':selected=Number(id);render();break;
+ case 'day':selected=Number(id);goto('calendar');break;
+ case 'check':toggleDone(id);break;
+ case 'add':editTask(null,Number(id));break;
+ case 'new':editTask(null,Math.max(today,0),id);break;
+ case 'edit':editTask(get(id));break;
+ case 'delete':removeTask(id);break;
+ case 'current':if(db.session)openFocus(db.session.id);break;
+ case 'focus':openFocus(id);break;
+ case 'length':chosen=Number(id);timerPanel();break;
+ case 'set':db.focus=Number(id);save();settings();break;
+ case 'run':runTimer();break;
+ case 'pause':settle(true);render();timerPanel();break;
+ case 'stop':settle(true);db.session=null;redraw('已保留实际专注时间，学完后记得打勾');break;
+ case 'again':db.session=null;save();render();openFocus(focusID);break;
+ case 'export':backup();break;
+ case 'import':$('#restore').click();break;
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.go){if(b.dataset.go==='calendar')selected=clamp(today,0,24);goto(b.dataset.go)}
+ else if(b.dataset.act)command(...b.dataset.act.split(':'));
+});
+modal.addEventListener('cancel',()=>{mode=''});
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog()}});
+window.addEventListener('storage',e=>{
+ if(e.key!==KEY||!e.newValue)return;
+ try{const next=JSON.parse(e.newValue);if(!valid(next))return;db=next;if(mode==='timer')closeDialog();render()}catch{}
+});
+settle();replan();save();render();updateClock();
+setInterval(updateClock,500);
+document.addEventListener('visibilitychange',updateClock);
+
+
+</script>
+</body>
+</html>
